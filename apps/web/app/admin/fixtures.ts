@@ -1,0 +1,102 @@
+export const previewRows: Record<string, Record<string, unknown>[]> = {
+  enquiries: [
+    {
+      id: "preview-enquiry-1",
+      name: "Demo Traveller",
+      interest: "Spiti private expedition",
+      status: "quoted",
+      next_action: "Confirm preferred travel dates",
+      locale: "en",
+      updated_at: "2026-11-11T09:30:00Z",
+    },
+    {
+      id: "preview-enquiry-2",
+      name: "Demo Event Client",
+      interest: "An intimate mountain celebration",
+      status: "new",
+      next_action: "Arrange discovery call",
+      locale: "de",
+      updated_at: "2026-11-11T08:00:00Z",
+    },
+  ],
+  quotes: [
+    {
+      id: "preview-quote",
+      name: "Demo Traveller",
+      kind: "tour",
+      version: 2,
+      total_minor: 5780000,
+      currency: "INR",
+      people: 2,
+      expires_at: "2026-12-01T12:00:00Z",
+      accepted_version_id: null,
+    },
+  ],
+  departures: [
+    {
+      id: "preview-departure",
+      title: "Spiti · The scenic route",
+      starts_at: "2026-12-12T06:00:00Z",
+      capacity: 12,
+      confirmed_seats: 4,
+      held_seats: 2,
+      verified_supply: false,
+      status: "open",
+    },
+  ],
+  bookings: [
+    {
+      id: "preview-booking",
+      name: "Demo Group",
+      title: "Spiti · The scenic route",
+      seats: 4,
+      status: "confirmed",
+      value_minor: 11560000,
+      collected_minor: 4000000,
+      balance_minor: 7560000,
+      currency: "INR",
+    },
+  ],
+  events: [
+    {
+      id: "preview-event",
+      title: "A celebration in the hills",
+      name: "Demo Event Client",
+      guests: 60,
+      status: "planning",
+      value_minor: 45000000,
+      collected_minor: 10000000,
+      balance_minor: 35000000,
+      currency: "INR",
+    },
+  ],
+  receipts: [
+    {
+      id: "preview-receipt",
+      reference: "DEMO-RECEIPT-001",
+      name: "Demo Group",
+      amount_minor: 4000000,
+      currency: "INR",
+      received_at: "2026-11-11T08:00:00Z",
+    },
+  ],
+  support: [
+    {
+      id: "preview-case",
+      name: "Demo Traveller",
+      subject: "Confirm meeting point",
+      priority: "normal",
+      status: "open",
+      created_at: "2026-11-11T08:00:00Z",
+    },
+  ],
+  audit: [
+    {
+      id: 1,
+      actor: "Demo Owner",
+      action: "quote.create",
+      record_id: "preview-quote",
+      created_at: "2026-11-11T08:00:00Z",
+    },
+  ],
+};

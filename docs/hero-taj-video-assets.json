@@ -1,0 +1,30 @@
+{
+  "source": "https://www.pexels.com/video/taj-mahal-video-19705899/",
+  "creator": "Rapstar Nsp",
+  "license": "https://www.pexels.com/license/",
+  "reviewed_on": "2026-11-17",
+  "original_download": "https://videos.pexels.com/video-files/19705899/19705899-uhd_3840_2160_30fps.mp4",
+  "processing": "First 7 seconds, H264 24fps yuv420p silent faststart; 1920x1080 desktop and 608x1080 centre crop mobile; matching first-frame posters.",
+  "files": [
+    {
+      "file": "leo-taj-desktop.mp4",
+      "bytes": 1910093,
+      "sha256": "5bd0f9f9d08084ef590d0845ed8b191168700aa66ec38c6f45223529b3df213c"
+    },
+    {
+      "file": "leo-taj-mobile-poster.jpg",
+      "bytes": 99536,
+      "sha256": "f2f1daaff658d4e191f18a318e7f7d3efaaac7f3a6556516a9188b243d3ddadc"
+    },
+    {
+      "file": "leo-taj-mobile.mp4",
+      "bytes": 912938,
+      "sha256": "442f94478738bdb014f798de7fffb832119dad1ef53fa306f37db658d47981c4"
+    },
+    {
+      "file": "leo-taj-poster.jpg",
+      "bytes": 169719,
+      "sha256": "5ba8a38feeb26a7a2e38dd681871386d7f5280fc682ccd80195be5eca82e4870"
+    }
+  ]
+}

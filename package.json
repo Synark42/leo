@@ -1,0 +1,32 @@
+{
+  "name": "leo-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "test": "node --import tsx --test packages/domain/*.test.ts apps/web/lib/*.test.ts",
+    "test:db": "node scripts/verify-database.mjs",
+    "lint": "eslint apps/web/app/admin apps/web/app/api apps/web/app/portal apps/web/app/components apps/web/app/public-extras.tsx apps/web/app/public-content.ts apps/web/app/page.tsx apps/web/app/cinematic-hero.tsx apps/web/lib/admin-server.ts apps/web/lib/customer-server.ts apps/web/lib/leo-world.ts packages/domain/src",
+    "format:core": "prettier --write apps/web/app/admin apps/web/app/api/admin apps/web/lib/admin-server.ts packages/domain/src scripts/verify-database.mjs",
+    "local:db": "npx --yes supabase@3.1.0 start --exclude studio,imgproxy,realtime,storage-api,postgres-meta,edge-runtime,logflare,vector,supavisor",
+    "local:setup": "node scripts/setup-local.mjs",
+    "local:stop": "npx --yes supabase@3.1.0 stop",
+    "test:local-api": "node scripts/verify-local-api.mjs"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.14.0",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript-eslint": "^8.72.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
+  }
+}

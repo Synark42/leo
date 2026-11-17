@@ -1,0 +1,163 @@
+.hero-video-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  background: #183b2c;
+  pointer-events: none;
+}
+.hero-video-backdrop picture,
+.hero-video-backdrop img,
+.hero-video-backdrop video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+}
+.hero-video-backdrop video {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.hero-video-backdrop video.is-visible {
+  opacity: 1;
+}
+.hero-video-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #071f18d9 0%, #0c281f99 44%, #10271b40 75%),
+    linear-gradient(0deg, #0b261e9c, transparent 35%, #10271a26);
+}
+.hero-video-controls {
+  position: absolute;
+  z-index: 5;
+  bottom: 23px;
+  right: 5%;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: #f6f1df;
+}
+.hero-video-controls > span {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  opacity: 0.8;
+}
+.hero-video-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 15px;
+  border: 1px solid #f6f1df66;
+  border-radius: 25px;
+  background: #102e24a6;
+  color: #fff6e3;
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+}
+.hero-video-controls button:hover {
+  background: #183d30ed;
+}
+.hero-video-controls button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.hero-video-controls button:focus-visible {
+  outline: 2px solid #ecd8ac;
+  outline-offset: 4px;
+}
+.immersive-site .motion-hero {
+  --ink: #faf6e9;
+  --muted: #dae1d3;
+  --rust: #edcca1;
+  --cream: #1a392e;
+  --line: #f0eadb33;
+  max-width: none;
+  background: #183b2c;
+  isolation: isolate;
+  min-height: 790px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.motion-hero .motion-hero-grid {
+  display: none;
+}
+.motion-hero .motion-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+.motion-hero .motion-kicker {
+  color: #e5e7d6;
+}
+.motion-hero h1 {
+  text-shadow: 0 3px 35px #081c174d;
+}
+.motion-hero .motion-hero-copy > p {
+  color: #e3e7dc;
+  text-shadow: 0 1px 8px #0005;
+}
+.motion-hero .motion-scroll {
+  z-index: 3;
+  color: #edf0df;
+}
+.motion-hero .motion-hero-actions > .button.dark {
+  background: #f4eddd;
+  color: #263f2e;
+  border: 1px solid #f4eddd;
+}
+.motion-hero .motion-hero-actions > .text-link {
+  color: #f7ecd5;
+}
+.motion-hero .motion-hero-note small {
+  color: #e1e6d6;
+}
+@media (min-width: 1700px) {
+  .immersive-site .motion-hero {
+    padding-inline: max(7%, calc((100vw - 1500px) / 2));
+  }
+}
+@media (max-width: 1050px) {
+  .immersive-site .motion-hero {
+    min-height: 720px;
+  }
+  .hero-video-controls > span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .immersive-site .motion-hero {
+    min-height: 640px;
+    padding-bottom: 110px;
+  }
+  .hero-video-shade {
+    background: linear-gradient(180deg, #08241bbd, #0e2a2066 55%, #0d281e99);
+  }
+  .hero-video-controls {
+    right: 6%;
+    bottom: 20px;
+  }
+  .hero-video-controls button {
+    min-height: 44px;
+    font-size: 11px;
+  }
+  .motion-hero .motion-scroll {
+    bottom: 36px;
+    font-size: 7px;
+  }
+  .hero-video-backdrop video,
+  .hero-video-backdrop img {
+    object-position: 50% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-backdrop video {
+    transition: none;
+  }
+}

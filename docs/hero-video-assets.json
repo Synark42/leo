@@ -1,0 +1,31 @@
+{
+  "source": "https://www.pexels.com/video/mountains-drone-shot-5715137/",
+  "creator": "Adrian Hoparda",
+  "license": "https://www.pexels.com/license/",
+  "reviewed_on": "2026-11-17",
+  "original_download": "https://videos.pexels.com/video-files/5715137/5715137-hd_1920_1080_30fps.mp4",
+  "usage": "Generic nature hero background; not a claim that the footage depicts a specific Leo destination.",
+  "processing": "Trim 6.7 seconds; concatenate forward/reverse for a 13.42-second loop; H.264 yuv420p, 24fps, no audio, faststart. Portrait centre crop is 608x1080.",
+  "files": [
+    {
+      "file": "leo-mountains-desktop.mp4",
+      "bytes": 7790043,
+      "sha256": "0b6b76f8ec8f382699c005181dd5b648c69ca06fd2aab48668c3fa1a7af7312f"
+    },
+    {
+      "file": "leo-mountains-mobile-poster.jpg",
+      "bytes": 137572,
+      "sha256": "ebf8393fc2a3a6f65776f6bf2556430abb53db68faecfb3552288130783ef149"
+    },
+    {
+      "file": "leo-mountains-mobile.mp4",
+      "bytes": 2987736,
+      "sha256": "c051342014f6e71e96f2ab8e1090683a92968d38c3ec9839767fa376b459a350"
+    },
+    {
+      "file": "leo-mountains-poster.jpg",
+      "bytes": 403142,
+      "sha256": "fd047d8697bc214b15704679cc0f260b59f08751d769f7aaed2171374804b830"
+    }
+  ]
+}
