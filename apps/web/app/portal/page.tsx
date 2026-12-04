@@ -159,6 +159,7 @@ export default function Portal() {
             <button
               key={String(key)}
               className={tab === key ? "active" : ""}
+              aria-current={tab === key ? "page" : undefined}
               onClick={() => setTab(String(key))}
             >
               <Icon size={18} />

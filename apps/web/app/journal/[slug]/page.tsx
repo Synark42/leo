@@ -52,7 +52,7 @@ export default async function StoryPage({
           </small>
         </div>
         <div className="story-image">
-          <img src={story.image || fieldNotes[0].image} alt="" />
+          <img src={story.image || fieldNotes[0].image} alt={story.title} />
         </div>
         <article>
           {story.body.split("\n\n").map((p, i) => (

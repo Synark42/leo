@@ -724,7 +724,7 @@ export default function Home() {
                   .filter((t) => saved.includes(t.id))
                   .map((t) => (
                     <a key={t.id} href={`/journeys/${t.id}`}>
-                      <img src={t.image} alt="" />
+                      <img src={t.image} alt={t.title} />
                       <span>
                         <strong>{t.title}</strong>
                         <small>
