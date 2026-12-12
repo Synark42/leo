@@ -19,6 +19,7 @@ This file supersedes older feature-status descriptions. The repository contains 
 | Reports | Finance-only totals separated by currency, defined measures, timestamps and departure fill | SQL permission and query execution; no load benchmark |
 | Capacity lifecycle | Protected expiring seat-hold acquire/release and booking cancellation API with a staff booking action, retry keys, assignment checks, audit events and cancellation outbox records | TypeScript/build/API contract checks; staging SQL execution and concurrent database verification still required |
 | Refund approvals | Finance-only refund request, two-person approval/rejection, amount/currency/collected-balance checks, audit events and durable outbox payloads; approval does not claim gateway settlement | TypeScript/build/API contract checks; staging SQL execution and finance-role workflow verification still required |
+| Customer quote acceptance | Customer-linked quote list, latest-version/expiry display and server-authorised acceptance that creates one booking or event project without collecting payment | TypeScript/build/API contract checks; staging customer-link, replay, expiry and capacity verification still required |
 
 Local preview: `/`, `/admin`, `/portal`, `/journal/a-slower-way-through-kerala`, `/agent`.
 
@@ -31,7 +32,7 @@ A dedicated local Supabase project is now running with synthetic owner/customer/
 ## Explicit unfinished scope
 
 - Full page/form/editorial translations: language controls currently translate navigation, not all content. Fluent review is still required.
-- Customer quote acceptance/payment links. The shared package catalogue, editor and individual public detail pages are now implemented.
+- Payment links and gateway-backed collection. Customer quote acceptance is implemented, but payment is not collected from the portal.
 - Gateway refund execution, adjustment approval workflows and payment settlement reconciliation.
 - Payment gateway onboarding, signed raw-body webhook handling, settlements, bank reconciliation and formal accounting/export handoff.
 - Private document upload/download, retention rules, approved itineraries/vouchers beyond accepted quote scope and signed storage URLs.

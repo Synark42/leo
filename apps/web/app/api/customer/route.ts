@@ -13,6 +13,19 @@ const target = { id: z.uuid(), kind: z.enum(["tour", "event"]) };
 const schema = z.discriminatedUnion("action", [
   z
     .object({
+      action: z.literal("quote.accept"),
+      key: z.uuid(),
+      payload: z
+        .object({
+          id: z.uuid(),
+          version_id: z.uuid(),
+          acceptance_note: z.string().trim().min(10).max(1000),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
       action: z.literal("review"),
       key: z.uuid(),
       payload: z
@@ -51,9 +64,11 @@ const schema = z.discriminatedUnion("action", [
 export async function GET(r: NextRequest) {
   try {
     const u = await customer(r);
-    return reply(
-      await operationsRpc("leo_customer_workspace", { p_actor: u.id }),
-    );
+    const [workspace, quotes] = await Promise.all([
+      operationsRpc("leo_customer_workspace", { p_actor: u.id }),
+      operationsRpc("leo_customer_quotes", { p_actor: u.id }),
+    ]);
+    return reply({ ...workspace, ...quotes });
   } catch (e) {
     return failure(e);
   }
@@ -65,6 +80,17 @@ export async function POST(r: NextRequest) {
     const body = schema.safeParse(await jsonBody(r));
     if (!body.success)
       throw new ChatError("Please check your message and booking.");
+    if (body.data.action === "quote.accept") {
+      return reply(
+        await operationsRpc("leo_customer_accept_quote", {
+          p_actor: u.id,
+          p_quote_id: body.data.payload.id,
+          p_version_id: body.data.payload.version_id,
+          p_note: body.data.payload.acceptance_note,
+          p_key: body.data.key,
+        }),
+      );
+    }
     return reply(
       await operationsRpc("leo_customer_workspace", {
         p_actor: u.id,

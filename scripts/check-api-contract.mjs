@@ -11,4 +11,8 @@ for (const name of ["refund.request", "refund.approve", "refund.reject"]) {
   if (!finance.includes(name)) throw new Error(`Missing finance action: ${name}`);
 }
 if (!server.includes('"leo_finance"')) throw new Error("Finance RPC is not allow-listed");
-console.log("Capacity API contract checks passed.");
+const customer = readFileSync(new URL("../apps/web/app/api/customer/route.ts", import.meta.url), "utf8");
+if (!customer.includes('"quote.accept"')) throw new Error("Customer quote acceptance is missing");
+if (!server.includes('"leo_customer_quotes"') || !server.includes('"leo_customer_accept_quote"'))
+  throw new Error("Customer quote RPCs are not allow-listed");
+console.log("Capacity, finance, and customer API contract checks passed.");

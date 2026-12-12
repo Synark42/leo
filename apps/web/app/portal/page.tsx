@@ -34,7 +34,25 @@ type Case = {
   status: string;
   messages: { id: string; body: string; mine: boolean; created_at: string }[];
 };
-type Data = { bookings: Booking[]; events: Booking[]; cases: Case[] };
+type Quote = {
+  id: string;
+  kind: string;
+  version: number;
+  version_id: string;
+  total_minor: number;
+  currency: string;
+  people: number;
+  expires_at: string;
+  scope: string;
+  title?: string;
+  starts_at?: string;
+};
+type Data = {
+  bookings: Booking[];
+  events: Booking[];
+  cases: Case[];
+  quotes: Quote[];
+};
 async function api(path: string, body?: unknown, method?: string) {
   const r = await fetch(path, {
     method: method || (body ? "POST" : "GET"),
@@ -52,7 +70,12 @@ const money = (n: number, currency: string) =>
   );
 export default function Portal() {
   const [user, setUser] = useState<{ display_name: string } | null>(null),
-    [data, setData] = useState<Data>({ bookings: [], events: [], cases: [] }),
+    [data, setData] = useState<Data>({
+      bookings: [],
+      events: [],
+      cases: [],
+      quotes: [],
+    }),
     [tab, setTab] = useState("journeys"),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -113,7 +136,7 @@ export default function Portal() {
       await api("/api/customer/auth", undefined, "DELETE");
       epoch.current++;
       setUser(null);
-      setData({ bookings: [], events: [], cases: [] });
+      setData({ bookings: [], events: [], cases: [], quotes: [] });
       setDialog(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unable to sign out");
@@ -133,7 +156,9 @@ export default function Portal() {
       await load();
       setDialog(null);
       setNotice(
-        action === "review"
+        action === "quote.accept"
+          ? "Your acceptance was recorded. Leo will now confirm the next steps."
+          : action === "review"
           ? "Thank you. Your review is awaiting moderation."
           : "Your message has been saved to the support workspace.",
       );
@@ -154,6 +179,7 @@ export default function Portal() {
           {[
             ["journeys", "My journeys", Compass],
             ["events", "My celebrations", CalendarDays],
+            ["quotes", "Review a quote", CheckCircle2],
             ["support", "Support", Headphones],
           ].map(([key, label, Icon]) => (
             <button
@@ -332,6 +358,91 @@ export default function Portal() {
                 <Empty
                   title="A direct line to the team."
                   text="No support cases are linked to your account yet."
+                />
+              )}
+            </section>
+          ) : tab === "quotes" ? (
+            <section className="cp-support">
+              <div className="cp-section-title">
+                <h2>Review the details together.</h2>
+                <button
+                  onClick={() => void load().catch((e) => setError(e.message))}
+                  disabled={busy}
+                >
+                  Refresh
+                </button>
+              </div>
+              <p>
+                Review the latest version carefully. Acceptance creates the
+                linked booking or event project; it does not collect a payment.
+              </p>
+              {data.quotes.map((quote) => {
+                const expired = new Date(quote.expires_at) <= new Date();
+                return (
+                  <article className="cp-case" key={quote.id}>
+                    <div className="cp-section-title">
+                      <h3>
+                        {quote.title ||
+                          (quote.kind === "event" ? "Event project" : "Your journey")}
+                      </h3>
+                      <span className="cp-status">Version {quote.version}</span>
+                    </div>
+                    <div className="cp-payment">
+                      <div>
+                        <small>Total</small>
+                        <strong>{money(quote.total_minor, quote.currency)}</strong>
+                      </div>
+                      <div>
+                        <small>Travellers / guests</small>
+                        <strong>{quote.people}</strong>
+                      </div>
+                      <div>
+                        <small>Expires</small>
+                        <strong>{new Date(quote.expires_at).toLocaleDateString()}</strong>
+                      </div>
+                    </div>
+                    <details open>
+                      <summary>Scope and terms</summary>
+                      <div className="cp-scope">{quote.scope}</div>
+                    </details>
+                    {expired ? (
+                      <p className="cp-payment-note">
+                        This quote has expired. Ask Leo for a new version.
+                      </p>
+                    ) : (
+                      <form
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          const form = new FormData(event.currentTarget);
+                          void send("quote.accept", {
+                            id: quote.id,
+                            version_id: quote.version_id,
+                            acceptance_note: form.get("acceptance_note"),
+                          });
+                        }}
+                      >
+                        <label>
+                          Acceptance note
+                          <textarea
+                            name="acceptance_note"
+                            minLength={10}
+                            maxLength={1000}
+                            required
+                            placeholder="I confirm the quoted scope and would like Leo to proceed."
+                          />
+                        </label>
+                        <button disabled={busy}>
+                          Accept quote <CheckCircle2 size={16} />
+                        </button>
+                      </form>
+                    )}
+                  </article>
+                );
+              })}
+              {!data.quotes.length && (
+                <Empty
+                  title="Nothing to review yet."
+                  text="Leo will show your latest quote here when it is ready."
                 />
               )}
             </section>
