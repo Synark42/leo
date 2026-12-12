@@ -19,7 +19,8 @@ export async function operationsRpc(
     | "leo_reports"
     | "leo_worklist"
     | "leo_catalogue"
-    | "leo_capacity_command",
+    | "leo_capacity_command"
+    | "leo_finance",
   args: Record<string, unknown>,
 ) {
   const c = config();

@@ -14,6 +14,18 @@ type Departure = {
   confirmed_seats: number;
   starts_at: string;
 };
+type Refund = {
+  id: string;
+  target_name: string;
+  target_kind: string;
+  amount_minor: number;
+  currency: string;
+  reason: string;
+  status: "pending" | "approved" | "rejected";
+  requester: string;
+  approver: string | null;
+  created_at: string;
+};
 export default function Reports({ preview }: { preview: boolean }) {
   const q = useQuery({
     queryKey: ["workspace", "reports"],
@@ -25,8 +37,33 @@ export default function Reports({ preview }: { preview: boolean }) {
       return d;
     },
   });
+  const refundsQuery = useQuery({
+    queryKey: ["workspace", "refunds"],
+    enabled: !preview,
+    queryFn: async () => {
+      const r = await fetch("/api/finance");
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "Unable to load refund requests");
+      return d;
+    },
+  });
   const totals: Totals[] = q.data?.currencies || [],
-    departures: Departure[] = q.data?.departures || [];
+    departures: Departure[] = q.data?.departures || [],
+    refunds: Refund[] = refundsQuery.data?.refunds || [];
+  async function decide(id: string, action: "refund.approve" | "refund.reject") {
+    const r = await fetch("/api/finance", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action,
+        key: crypto.randomUUID(),
+        payload: { id },
+      }),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "Unable to update refund request");
+    await refundsQuery.refetch();
+  }
   return (
     <section className="ws-panel ws-content-studio">
       <div className="ws-panel-title">
@@ -52,6 +89,11 @@ export default function Reports({ preview }: { preview: boolean }) {
       {q.error && (
         <p role="alert" className="ws-form-error">
           {q.error.message}
+        </p>
+      )}
+      {refundsQuery.error && (
+        <p role="alert" className="ws-form-error">
+          {refundsQuery.error.message}
         </p>
       )}
       <div className="ws-content-grid">
@@ -82,6 +124,44 @@ export default function Reports({ preview }: { preview: boolean }) {
             </p>
           </article>
         ))}
+      </div>
+      <h3 className="ws-report-heading">Refund approval queue</h3>
+      <p>
+        Approval authorises a refund for processing; it does not confirm that a
+        payment gateway has paid it. A different finance user must approve the
+        request.
+      </p>
+      <div className="ws-task-list">
+        {refunds.map((refund) => (
+          <article key={refund.id}>
+            <div>
+              <strong>
+                {refund.target_name} · {refund.target_kind} · {refund.currency}{" "}
+                {(Number(refund.amount_minor) / 100).toLocaleString("en-IN", {
+                  minimumFractionDigits: 2,
+                })}
+              </strong>
+              <small>
+                {refund.status} · Requested by {refund.requester} · {refund.reason}
+              </small>
+            </div>
+            {refund.status === "pending" && !preview && (
+              <div className="ws-content-actions">
+                <button onClick={() => void decide(refund.id, "refund.approve")}>
+                  Approve
+                </button>
+                <button onClick={() => void decide(refund.id, "refund.reject")}>
+                  Reject
+                </button>
+              </div>
+            )}
+          </article>
+        ))}
+        {!refunds.length && (
+          <p className="ws-form-note">
+            {preview ? "Connect finance to review refund requests." : "No refund requests yet."}
+          </p>
+        )}
       </div>
       <h3 className="ws-report-heading">Open departure capacity</h3>
       <p>
