@@ -1,5 +1,7 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState, type FormEvent } from "react";
+import { parseMinor } from "../../../../packages/domain/src/commands";
 type Totals = {
   currency: string;
   confirmed_minor: number;
@@ -27,6 +29,13 @@ type Refund = {
   created_at: string;
 };
 export default function Reports({ preview }: { preview: boolean }) {
+  const [requestBusy, setRequestBusy] = useState(false);
+  const [requestError, setRequestError] = useState("");
+  const [requestNotice, setRequestNotice] = useState("");
+  const [target, setTarget] = useState("");
+  const [amount, setAmount] = useState("");
+  const [currency, setCurrency] = useState("INR");
+  const [reason, setReason] = useState("");
   const q = useQuery({
     queryKey: ["workspace", "reports"],
     enabled: !preview,
@@ -47,9 +56,44 @@ export default function Reports({ preview }: { preview: boolean }) {
       return d;
     },
   });
+  const targetsQuery = useQuery({
+    queryKey: ["workspace", "refund-targets"],
+    enabled: !preview,
+    queryFn: async () => {
+      const [bookingsResponse, eventsResponse] = await Promise.all([
+        fetch("/api/admin?module=bookings&size=100"),
+        fetch("/api/admin?module=events&size=100"),
+      ]);
+      const bookings = await bookingsResponse.json();
+      const events = await eventsResponse.json();
+      if (!bookingsResponse.ok || !eventsResponse.ok)
+        throw new Error("Unable to load refund targets");
+      return {
+        bookings: bookings.data?.rows || [],
+        events: events.data?.rows || [],
+      };
+    },
+  });
   const totals: Totals[] = q.data?.currencies || [],
     departures: Departure[] = q.data?.departures || [],
     refunds: Refund[] = refundsQuery.data?.refunds || [];
+  const targetOptions = useMemo(
+    () => [
+      ...(targetsQuery.data?.bookings || [])
+        .filter((row: Record<string, unknown>) => row.status === "confirmed")
+        .map((row: Record<string, unknown>) => ({
+          value: `tour:${row.id}`,
+          label: `Tour · ${row.name || "Customer"} · ${row.title || "Booking"}`,
+        })),
+      ...(targetsQuery.data?.events || [])
+        .filter((row: Record<string, unknown>) => row.status !== "cancelled")
+        .map((row: Record<string, unknown>) => ({
+          value: `event:${row.id}`,
+          label: `Event · ${row.title || "Event project"}`,
+        })),
+    ],
+    [targetsQuery.data],
+  );
   async function decide(id: string, action: "refund.approve" | "refund.reject") {
     const r = await fetch("/api/finance", {
       method: "POST",
@@ -63,6 +107,41 @@ export default function Reports({ preview }: { preview: boolean }) {
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "Unable to update refund request");
     await refundsQuery.refetch();
+  }
+  async function requestRefund(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setRequestBusy(true);
+    setRequestError("");
+    setRequestNotice("");
+    try {
+      const [kind, id] = target.split(":");
+      const response = await fetch("/api/finance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "refund.request",
+          key: crypto.randomUUID(),
+          payload: {
+            kind,
+            id,
+            amount_minor: parseMinor(amount),
+            currency,
+            reason,
+          },
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to request refund");
+      setAmount("");
+      setReason("");
+      setTarget("");
+      setRequestNotice("Refund request created for finance approval.");
+      await refundsQuery.refetch();
+    } catch (error) {
+      setRequestError(error instanceof Error ? error.message : "Unable to request refund");
+    } finally {
+      setRequestBusy(false);
+    }
   }
   return (
     <section className="ws-panel ws-content-studio">
@@ -94,6 +173,11 @@ export default function Reports({ preview }: { preview: boolean }) {
       {refundsQuery.error && (
         <p role="alert" className="ws-form-error">
           {refundsQuery.error.message}
+        </p>
+      )}
+      {targetsQuery.error && (
+        <p role="alert" className="ws-form-error">
+          {targetsQuery.error.message}
         </p>
       )}
       <div className="ws-content-grid">
@@ -163,6 +247,46 @@ export default function Reports({ preview }: { preview: boolean }) {
           </p>
         )}
       </div>
+      {!preview && (
+        <form className="ws-refund-form" onSubmit={(event) => void requestRefund(event)}>
+          <h4>Request a refund</h4>
+          <p className="ws-form-note">
+            Requests are limited to collected balances and require approval by a different finance user.
+          </p>
+          <div className="ws-form-grid">
+            <label>
+              Booking or event
+              <select value={target} onChange={(event) => setTarget(event.target.value)} required>
+                <option value="">Select a record…</option>
+                {targetOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Amount
+              <input value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" required />
+            </label>
+            <label>
+              Currency
+              <select value={currency} onChange={(event) => setCurrency(event.target.value)}>
+                {['INR', 'EUR', 'USD', 'AED'].map((value) => <option key={value}>{value}</option>)}
+              </select>
+            </label>
+            <label className="wide">
+              Reason
+              <textarea value={reason} onChange={(event) => setReason(event.target.value)} minLength={10} maxLength={1000} required rows={3} />
+            </label>
+          </div>
+          {requestError && <p className="ws-form-error" role="alert">{requestError}</p>}
+          {requestNotice && <p className="ws-form-note" role="status">{requestNotice}</p>}
+          <button className="ws-button primary" disabled={requestBusy || targetsQuery.isPending}>
+            {requestBusy ? "Submitting…" : "Create refund request"}
+          </button>
+        </form>
+      )}
       <h3 className="ws-report-heading">Open departure capacity</h3>
       <p>
         Seat fill = confirmed seats ÷ planned capacity. Active holds remain

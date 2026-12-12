@@ -44,6 +44,14 @@
   outline: 2px solid var(--ws-accent);
   outline-offset: 4px;
 }
+.ws-refund-form {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ws-border, rgba(30, 45, 42, 0.16));
+  border-radius: 1rem;
+  background: var(--ws-surface-muted, rgba(30, 45, 42, 0.035));
+}
+.ws-refund-form h4 { margin: 0; }
 .admin-app [dir="ltr"] {
   direction: ltr;
 }
