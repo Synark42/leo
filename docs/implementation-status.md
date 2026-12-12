@@ -17,12 +17,13 @@ This file supersedes older feature-status descriptions. The repository contains 
 | Support | Assigned staff inbox, replies, resolve/reopen, customer thread history and duplicate-safe commands | SQL customer/staff thread and resolved-case tests |
 | Delivery board | Tour/event tasks, staff schedules with database conflict prevention, manifests, idempotent check-in, incidents, suppliers and distinct commitment/actual cost records | SQL assignment-denial, overlap, check-in deduplication and finance-denial tests |
 | Reports | Finance-only totals separated by currency, defined measures, timestamps and departure fill | SQL permission and query execution; no load benchmark |
+| Capacity lifecycle | Protected expiring seat-hold acquire/release and booking cancellation API with retry keys, assignment checks, audit events and cancellation outbox records | TypeScript/build/API contract checks; staging SQL execution and concurrent database verification still required |
 
 Local preview: `/`, `/admin`, `/portal`, `/journal/a-slower-way-through-kerala`, `/agent`.
 
 ## Activation
 
-Use a dedicated Supabase staging project. Apply all ten migrations in order, then seed.sql. Set the keys documented in .env.example in apps/web/.env.local, plus LEO_ENQUIRY_OWNER_ID for a named sales/owner profile. Never expose the service role key. Privileged staff need verified TOTP; customer profiles must have role customer. An owner verifies identity and explicitly links a profile to the appropriate contact through People & access. No customer signup can self-grant booking access.
+Use a dedicated Supabase staging project. Apply every migration in filename order, then seed.sql. Set the keys documented in .env.example in apps/web/.env.local, plus LEO_ENQUIRY_OWNER_ID for a named sales/owner profile. Never expose the service role key. Privileged staff need verified TOTP; customer profiles must have role customer. An owner verifies identity and explicitly links a profile to the appropriate contact through People & access. No customer signup can self-grant booking access.
 
 A dedicated local Supabase project is now running with synthetic owner/customer/field accounts and pilot data. The website is connected to it through ignored local environment files. Admin opens in a read-only preview until a staff member signs in. These migrations were applied to disposable test databases and the dedicated local Supabase project, never to a Leo cloud staging or production account. No payment or outbound-notification provider is configured.
 
@@ -30,7 +31,7 @@ A dedicated local Supabase project is now running with synthetic owner/customer/
 
 - Full page/form/editorial translations: language controls currently translate navigation, not all content. Fluent review is still required.
 - Customer quote acceptance/payment links. The shared package catalogue, editor and individual public detail pages are now implemented.
-- Seat-hold acquire/release commands, booking cancellation and associated refund/adjustment approval workflows.
+- Refund/adjustment approval workflows and payment settlement reconciliation.
 - Payment gateway onboarding, signed raw-body webhook handling, settlements, bank reconciliation and formal accounting/export handoff.
 - Private document upload/download, retention rules, approved itineraries/vouchers beyond accepted quote scope and signed storage URLs.
 - Staff account invitation, authenticator enrollment/recovery and full role administration. People currently manages customer links, not account creation or role changes.

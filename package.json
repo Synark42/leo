@@ -16,7 +16,8 @@
     "local:setup": "node scripts/setup-local.mjs",
     "local:stop": "npx --yes supabase@3.1.0 stop",
     "test:local-api": "node scripts/verify-local-api.mjs",
-    "test:smoke": "node scripts/smoke-http.mjs"
+    "test:smoke": "node scripts/smoke-http.mjs",
+    "test:api-contract": "node scripts/check-api-contract.mjs"
   },
   "engines": {
     "node": ">=20.19.0"
