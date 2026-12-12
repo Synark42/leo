@@ -338,6 +338,26 @@ function Workspace({
             },
           ]
         : []),
+      ...(module === "bookings"
+        ? [
+            {
+              id: "capacity-action",
+              header: "Action",
+              cell: ({ row }: { row: { original: Row } }) => (
+                <button
+                  className="ws-inline-action"
+                  disabled={mode === "preview" || row.original.status === "cancelled"}
+                  onClick={() => {
+                    setCommand(`cancel-booking:${row.original.id}`);
+                    setError("");
+                  }}
+                >
+                  {row.original.status === "cancelled" ? "Cancelled" : "Cancel booking"}
+                </button>
+              ),
+            },
+          ]
+        : []),
       ...(module === "enquiries"
         ? [
             {
@@ -1015,6 +1035,8 @@ function RecordDialog({
       ? "quote.accept"
       : action?.startsWith("revise:")
         ? "quote.revise"
+        : action?.startsWith("cancel-booking:")
+          ? "booking.cancel"
         : action;
   const deps =
     resolved === "quote.create"
@@ -1172,6 +1194,14 @@ function RecordDialog({
         type: "textarea",
       },
     ];
+  if (resolved === "booking.cancel")
+    inputs = [
+      {
+        name: "reason",
+        label: "Cancellation reason",
+        type: "textarea",
+      },
+    ];
   if (resolved === "receipt.record")
     inputs = [
       {
@@ -1255,6 +1285,7 @@ function RecordDialog({
         payload.version_id = action!.split(":")[2];
       }
       if (resolved === "enquiry.update") payload.id = action!.split(":")[1];
+      if (resolved === "booking.cancel") payload.booking_id = action!.split(":")[1];
       if (resolved === "receipt.record") {
         const [kind, id] = String(payload.target).split(":");
         delete payload.target;
@@ -1266,6 +1297,15 @@ function RecordDialog({
       const signature = JSON.stringify({ action: resolved, payload });
       if (pending.current?.payload !== signature)
         pending.current = { payload: signature, key: crypto.randomUUID() };
+      if (resolved === "booking.cancel") {
+        await request("/api/capacity", {
+          action: resolved,
+          key: pending.current.key,
+          payload,
+        });
+        onSaved();
+        return;
+      }
       const parsed = commandSchema.safeParse({
         action: resolved,
         key: pending.current.key,

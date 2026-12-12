@@ -17,7 +17,7 @@ This file supersedes older feature-status descriptions. The repository contains 
 | Support | Assigned staff inbox, replies, resolve/reopen, customer thread history and duplicate-safe commands | SQL customer/staff thread and resolved-case tests |
 | Delivery board | Tour/event tasks, staff schedules with database conflict prevention, manifests, idempotent check-in, incidents, suppliers and distinct commitment/actual cost records | SQL assignment-denial, overlap, check-in deduplication and finance-denial tests |
 | Reports | Finance-only totals separated by currency, defined measures, timestamps and departure fill | SQL permission and query execution; no load benchmark |
-| Capacity lifecycle | Protected expiring seat-hold acquire/release and booking cancellation API with retry keys, assignment checks, audit events and cancellation outbox records | TypeScript/build/API contract checks; staging SQL execution and concurrent database verification still required |
+| Capacity lifecycle | Protected expiring seat-hold acquire/release and booking cancellation API with a staff booking action, retry keys, assignment checks, audit events and cancellation outbox records | TypeScript/build/API contract checks; staging SQL execution and concurrent database verification still required |
 
 Local preview: `/`, `/admin`, `/portal`, `/journal/a-slower-way-through-kerala`, `/agent`.
 
