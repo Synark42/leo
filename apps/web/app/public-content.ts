@@ -66,3 +66,77 @@ export type CataloguePackage = {
   state: string;
   revision: number;
 };
+
+// Safe, non-bookable examples used while the public catalogue is loading or
+// temporarily unavailable. Live availability and pricing always come from
+// the connected workspace and the accepted quote remains authoritative.
+export const fallbackCatalogue: CataloguePackage[] = [
+  {
+    id: "fallback-spiti",
+    slug: "spiti",
+    title: "Spiti, the road less taken",
+    region: "North India",
+    tag: "BULLET EXPEDITION",
+    duration_days: 8,
+    price_minor: 2890000,
+    currency: "INR",
+    group_style: "12 explorers",
+    description:
+      "A sample mountain road journey shaped around open landscapes and time together. Route, accommodation, riding requirements and inclusions will be confirmed in your dated quote. Website prices are illustrative starting estimates.",
+    image_url:
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85",
+    state: "published",
+    revision: 1,
+  },
+  {
+    id: "fallback-kerala",
+    slug: "kerala",
+    title: "A little slower in Kerala",
+    region: "South India",
+    tag: "NATURE & SLOW LIVING",
+    duration_days: 5,
+    price_minor: 1890000,
+    currency: "INR",
+    group_style: "Private journey",
+    description:
+      "A sample private journey through Kerala at a gentler pace. Share your preferred balance of backwaters, hills and coast; the team will prepare a detailed proposal. Accommodation and transport are confirmed only in your quote.",
+    image_url:
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",
+    state: "published",
+    revision: 1,
+  },
+  {
+    id: "fallback-meghalaya",
+    slug: "meghalaya",
+    title: "Find your wild in Meghalaya",
+    region: "North East India",
+    tag: "OFFBEAT ADVENTURE",
+    duration_days: 6,
+    price_minor: 2490000,
+    currency: "INR",
+    group_style: "10 explorers",
+    description:
+      "A sample adventure designed around a quieter connection with the landscape. Tell us your dates, walking experience and group preferences. Routes, access, activity suitability and inclusions require confirmation before booking.",
+    image_url:
+      "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1000&q=85",
+    state: "published",
+    revision: 1,
+  },
+  {
+    id: "fallback-bali",
+    slug: "bali",
+    title: "Bali, beyond the postcard",
+    region: "International",
+    tag: "ISLAND ESCAPE",
+    duration_days: 6,
+    price_minor: 4290000,
+    currency: "INR",
+    group_style: "Private journey",
+    description:
+      "A sample island escape with room for your own pace. Flights, entry requirements and other inclusions are subject to the approved individual quote.",
+    image_url:
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85",
+    state: "published",
+    revision: 1,
+  },
+];

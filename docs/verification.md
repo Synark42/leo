@@ -19,7 +19,7 @@ Not verified: SQL execution, RLS isolation, true concurrent reservations, paymen
 
 ## Floating WhatsApp and Leo assistant · 11 November 2026
 
-- Added public WhatsApp click-to-chat for the client-provided number `+91 90372 64535`.
+- Added configurable public WhatsApp click-to-chat; it remains disabled in staging/testing.
 - Added responsive floating Leo assistant, guided local replies, catalogue recommendation cards, enquiry handoff, reset and Escape-to-close.
 - Production build and TypeScript passed after the change.
 - Direct reply smoke checks passed for adventure, relaxed escape and event prompts.

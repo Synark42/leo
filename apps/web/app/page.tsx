@@ -6,6 +6,7 @@ import {
   publicLabels,
 } from "./public-extras";
 import type { PublicContent } from "./public-content";
+import { fallbackCatalogue } from "./public-content";
 import { locales, type Locale } from "./admin/messages";
 import MotionPhotography from "./components/motion-photography";
 import MotionChapters, { CelebrationWorld } from "./components/motion-chapters";
@@ -39,52 +40,17 @@ type Trip = {
   size: string;
   currency?: string;
 };
-const fallbackTrips: Trip[] = [
-  {
-    id: "spiti",
-    title: "Spiti, the road less taken",
-    region: "North India",
-    tag: "BULLET EXPEDITION",
-    days: "8 days · 7 nights",
-    price: 28900,
-    image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1200&q=85",
-    size: "12 explorers",
-  },
-  {
-    id: "kerala",
-    title: "A little slower in Kerala",
-    region: "South India",
-    tag: "NATURE & SLOW LIVING",
-    days: "5 days · 4 nights",
-    price: 18900,
-    image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",
-    size: "Private journey",
-  },
-  {
-    id: "meghalaya",
-    title: "Find your wild in Meghalaya",
-    region: "North East India",
-    tag: "OFFBEAT ADVENTURE",
-    days: "6 days · 5 nights",
-    price: 24900,
-    image:
-      "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?auto=format&fit=crop&w=1000&q=85",
-    size: "10 explorers",
-  },
-  {
-    id: "bali",
-    title: "Bali, beyond the postcard",
-    region: "International",
-    tag: "ISLAND ESCAPE",
-    days: "6 days · 5 nights",
-    price: 42900,
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85",
-    size: "Private journey",
-  },
-];
+const fallbackTrips: Trip[] = fallbackCatalogue.map((p) => ({
+  id: p.slug,
+  title: p.title,
+  region: p.region,
+  tag: p.tag,
+  days: `${p.duration_days} days · ${Math.max(0, p.duration_days - 1)} nights`,
+  price: Number(p.price_minor) / 100,
+  currency: p.currency,
+  image: p.image_url,
+  size: p.group_style,
+}));
 const money = (n: number, currency = "INR") =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -132,9 +98,7 @@ export default function Home() {
         image: p.image_url || fallbackTrips[0].image,
         size: p.group_style,
       }))
-    : process.env.NEXT_PUBLIC_SUPABASE_URL
-      ? []
-      : fallbackTrips;
+    : fallbackTrips;
   useEffect(() => {
     const plan = new URLSearchParams(window.location.search).get("plan");
     if (plan) {
@@ -392,11 +356,12 @@ export default function Home() {
               </button>
             </div>
             <div className="landing-journey-status" role="status">
-              {catalogueLoading && trips.length === 0 ? (
-                "Finding your next story…"
-              ) : catalogueError && trips.length === 0 ? (
+              {catalogueLoading && content.packages === undefined ? (
+                "Showing a preview while we connect the live catalogue…"
+              ) : catalogueError && content.packages === undefined ? (
                 <>
-                  The journey catalogue is temporarily unavailable.{" "}
+                  Showing preview journeys. Live availability is temporarily
+                  unavailable.{" "}
                   <button
                     className="text-link"
                     onClick={() => enquire("Help planning a journey")}

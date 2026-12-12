@@ -234,7 +234,7 @@ if (!accounts.seed) {
     mode: 0o600,
   });
 }
-const config = `NEXT_PUBLIC_SUPABASE_URL=${url}\nNEXT_PUBLIC_SUPABASE_ANON_KEY=${env.ANON_KEY}\nSUPABASE_SERVICE_ROLE_KEY=${env.SERVICE_ROLE_KEY}\nCHAT_SITE_ORIGIN=http://127.0.0.1:3000\nNEXT_PUBLIC_WHATSAPP_NUMBER=919037264535\nLEO_ENQUIRY_OWNER_ID=${actor}\n`;
+const config = `NEXT_PUBLIC_SUPABASE_URL=${url}\nNEXT_PUBLIC_SUPABASE_ANON_KEY=${env.ANON_KEY}\nSUPABASE_SERVICE_ROLE_KEY=${env.SERVICE_ROLE_KEY}\nCHAT_SITE_ORIGIN=http://127.0.0.1:3000\nNEXT_PUBLIC_WHATSAPP_NUMBER=\nLEO_ENQUIRY_OWNER_ID=${actor}\n`;
 const envFile = new URL("../apps/web/.env.local", import.meta.url);
 if (
   existsSync(envFile) &&

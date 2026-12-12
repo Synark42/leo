@@ -18,7 +18,7 @@ Do not use motion as a loading barrier. Do not rely on colour alone for status. 
 
 ## Floating contact and Leo assistant
 
-The green WhatsApp control opens the client business number `+91 90372 64535` using click-to-chat with an editable greeting. It does not send a message automatically. `NEXT_PUBLIC_WHATSAPP_NUMBER` can override the public business number at build time.
+The green WhatsApp control is disabled in staging/testing. In production, it can be enabled with the approved `NEXT_PUBLIC_WHATSAPP_NUMBER` using click-to-chat with an editable greeting. It does not send a message automatically.
 
 The orange compass launcher opens **Leo**, a guided adventure assistant. It uses the sample catalogue and deterministic intent matching locally; no AI model/provider is connected. Recommendations include catalogue cards and enquiry actions. Chat text remains in React memory for the current page session and is not sent to an external service or stored. The footer explains that this is a guided preview with sample prices. Closing/reopening retains conversation; reset starts a fresh chat. Escape closes the panel and returns focus to its launcher. Floating controls hide while the enquiry dialog is open and on private workspace screens.
 

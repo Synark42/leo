@@ -59,7 +59,7 @@ npm run test:local-api
 
 ## Contact and assistant
 
-The floating WhatsApp button uses the client-provided business number +91 90372 64535. Override `NEXT_PUBLIC_WHATSAPP_NUMBER` at build time to change it. The button opens an editable greeting in WhatsApp and does not send automatically.
+The floating WhatsApp button is disabled in staging/testing. Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only in the approved production environment to enable it. The button opens an editable greeting in WhatsApp and does not send automatically.
 
 **Leo** is a local guided travel assistant with catalogue suggestions and enquiry handoff. It is not connected to a generative AI provider. Messages stay in memory; an AI service can be integrated separately when approved.
 

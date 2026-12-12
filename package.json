@@ -15,7 +15,8 @@
     "local:db": "npx --yes supabase@3.1.0 start --exclude studio,imgproxy,realtime,storage-api,postgres-meta,edge-runtime,logflare,vector,supavisor",
     "local:setup": "node scripts/setup-local.mjs",
     "local:stop": "npx --yes supabase@3.1.0 stop",
-    "test:local-api": "node scripts/verify-local-api.mjs"
+    "test:local-api": "node scripts/verify-local-api.mjs",
+    "test:smoke": "node scripts/smoke-http.mjs"
   },
   "engines": {
     "node": ">=20.19.0"

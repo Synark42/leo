@@ -2,14 +2,14 @@ import ImmersiveScene from "../../components/immersive-scene";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { operationsRpc } from "../../../lib/admin-server";
-import type { CataloguePackage } from "../../public-content";
+import { fallbackCatalogue, type CataloguePackage } from "../../public-content";
 import "../../journal/[slug]/story.css";
 async function getPackage(slug: string): Promise<CataloguePackage | undefined> {
   try {
     const d = await operationsRpc("leo_catalogue", {});
     return (d.packages as CataloguePackage[]).find((p) => p.slug === slug);
   } catch {
-    return undefined;
+    return fallbackCatalogue.find((p) => p.slug === slug);
   }
 }
 export async function generateMetadata({

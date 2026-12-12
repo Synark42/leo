@@ -254,13 +254,7 @@ export default function Portal() {
                     <ArrowUpRight size={18} />
                   </button>
                 </form>
-                <a
-                  href="https://wa.me/919037264535"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Ask Leo for account help ↗
-                </a>
+                <p>For account help, use the Leo assistant or contact the team through the approved staging support channel.</p>
               </section>
               <div className="cp-landscape">
                 <span>
